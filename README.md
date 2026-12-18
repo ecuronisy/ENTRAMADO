@@ -12,7 +12,6 @@ Multi-layer data processing and storage pipeline organized into `layerraw`, `lay
 
 ## Architecture
 
-```text
 SQL Server
    │
    ▼  (delta_extract / full_extract)

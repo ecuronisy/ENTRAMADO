@@ -10,6 +10,20 @@ Multi-layer data processing and storage pipeline organized into `layerraw`, `lay
 - `layercurated/`: Transformation from `raw` to `curated` (`parquet`)[cite: 4].
 - `layerapp/`: Loading from `curated` into `app` storage and MongoDB[cite: 4].
 
+## Architecture
+
+```text
+SQL Server
+   │
+   ▼  (delta_extract / full_extract)
+MinIO — raw bucket (CSV)
+   │
+   ▼  (delta_transform / full_transform)
+MinIO — curated bucket (Parquet)
+   │
+   ▼  (delta_load / full_load)
+MinIO — app bucket  +  MongoDB
+
 ## layerraw
 
 Extracts deltas from SQL Server into the `raw` bucket in `csv` format using credentials and server settings from a `.env` file.

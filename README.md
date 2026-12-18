@@ -12,16 +12,18 @@ Multi-layer data processing and storage pipeline organized into `layerraw`, `lay
 
 ## Architecture
 
-SQL Server
-   │
-   ▼  (delta_extract / full_extract)
-MinIO — raw bucket (CSV)
-   │
-   ▼  (delta_transform / full_transform)
-MinIO — curated bucket (Parquet)
-   │
-   ▼  (delta_load / full_load)
-MinIO — app bucket  +  MongoDB
+```text
+[SQL Server]
+     |
+     v  (delta_extract / full_extract)
+[MinIO: raw] (CSV)
+     |
+     v  (delta_transform / full_transform)
+[MinIO: curated] (Parquet)
+     |
+     v  (delta_load / full_load)
+[MinIO: app] + [MongoDB]
+```
 
 ## layerraw
 
